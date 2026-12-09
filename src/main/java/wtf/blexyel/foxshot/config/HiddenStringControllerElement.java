@@ -20,7 +20,11 @@ public class HiddenStringControllerElement extends StringControllerElement {
   }
 
   @Override
-  protected void extractValueText(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  protected void extractValueText(GuiGraphicsExtractor graphics) {
+    int mouseX = graphics.mouseX();
+    int mouseY = graphics.mouseY();
+    float a = graphics.partialTicks();
+
     String renderedValue = "*".repeat(getValueText().getString().length());
     Component valueText = Component.literal(renderedValue);
     if (!isHovered())
